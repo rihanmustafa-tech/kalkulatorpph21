@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+defaults:
+  run:
+    working-directory: KalkulatorPPh-Android
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -39,7 +43,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: KalkulatorPPh-APK
-          path: '*.apk'
+          path: 'KalkulatorPPh-Android/*.apk'
 
       - name: Terbitkan di halaman Releases
         uses: softprops/action-gh-release@v2
@@ -47,4 +51,4 @@ jobs:
           tag_name: v1.0.${{ github.run_number }}
           name: Kalkulator PPh v1.0.${{ github.run_number }}
           body: APK Kalkulator PPh Orang Pribadi. Unduh file .apk di bawah lalu pasang di HP Android.
-          files: '*.apk'
+          files: 'KalkulatorPPh-Android/*.apk'
