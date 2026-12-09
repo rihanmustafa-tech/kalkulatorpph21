@@ -1,0 +1,50 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Pasang Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Pasang Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Pasang Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Bangun APK
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Beri nama file APK
+        run: mv app/build/outputs/apk/release/app-release.apk "KalkulatorPPh-v1.0.${{ github.run_number }}.apk"
+
+      - name: Simpan APK di halaman Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: KalkulatorPPh-APK
+          path: '*.apk'
+
+      - name: Terbitkan di halaman Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Kalkulator PPh v1.0.${{ github.run_number }}
+          body: APK Kalkulator PPh Orang Pribadi. Unduh file .apk di bawah lalu pasang di HP Android.
+          files: '*.apk'
